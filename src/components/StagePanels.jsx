@@ -45,6 +45,7 @@ export default function StagePanels() {
                   <span className={`mt-1.5 block max-w-sm lg:h-[5.25rem] lg:w-[24vw] lg:transition-opacity lg:duration-500 ${open ? "" : "lg:opacity-0"}`}>
                     {s.summary}
                   </span>
+                  <span className="mt-2 block font-semibold underline underline-offset-4 lg:hidden">See {s.title.toLowerCase()} chemicals</span>
                 </span>
               </Link>
             </li>

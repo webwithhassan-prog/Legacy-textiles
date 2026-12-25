@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import QuoteBar from "./components/QuoteBar";
 import RouteTransitions from "./components/RouteTransitions";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -25,6 +26,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <QuoteBar />
       <Analytics />
       <SpeedInsights />
     </div>

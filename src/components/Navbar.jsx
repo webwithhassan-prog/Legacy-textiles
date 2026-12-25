@@ -10,7 +10,7 @@ const navClass = ({ isActive }) =>
     isActive ? "border-indigo text-ink" : "border-transparent text-ink/80 hover:text-ink"
   }`;
 const menuClass = ({ isActive }) =>
-  `block border-b border-line py-4 text-2xl font-semibold ${isActive ? "text-indigo" : "text-ink"}`;
+  `block border-b border-line py-3.5 text-2xl font-semibold ${isActive ? "text-indigo" : "text-ink"}`;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -91,8 +91,8 @@ export default function Navbar() {
     <>
       <header ref={header} onFocus={() => slide("0%")} className={`fixed inset-x-0 top-0 z-50 border-b border-line bg-white ${clear ? "nav-clear" : ""}`}>
         <div className="wrap flex h-(--bar) items-center justify-between gap-4 md:justify-start md:gap-6 lg:gap-8 xl:gap-12">
-          <Link to="/" className="flex items-center gap-2.5 text-ink md:gap-3">
-            <img src="/images/logo-mark.png" alt="" width="306" height="260" className="h-8 w-auto md:h-10" />
+          <Link to="/" className="flex min-h-11 items-center gap-2.5 text-ink md:gap-3">
+            <img src="/images/logo-mark.webp" alt="" width="188" height="160" className="h-8 w-auto md:h-10" />
             <span className="leading-tight font-semibold [font-stretch:110%] md:text-lg">Legacy Textile Solutions</span>
           </Link>
 
@@ -155,7 +155,7 @@ export default function Navbar() {
       </header>
 
       <div id="phone-menu" hidden={!open} className="fixed inset-x-0 top-(--bar) bottom-0 z-40 overflow-y-auto bg-white md:hidden">
-        <nav aria-label="Menu" className="wrap pt-4 pb-10">
+        <nav aria-label="Menu" className="wrap pt-2 pb-8">
           <NavLink to="/" end className={menuClass}>Home</NavLink>
           <NavLink to="/services" className={menuClass}>Services</NavLink>
           <ul className="grid grid-cols-2 gap-x-5 border-b border-line py-3">
@@ -170,8 +170,8 @@ export default function Navbar() {
           </ul>
           <NavLink to="/about" className={menuClass}>About</NavLink>
           <NavLink to="/contact" className={menuClass}>Contact</NavLink>
-          <Link to="/contact#enquiry" className="btn mt-8 w-full">Get a quote</Link>
-          <p className="mt-6 flex flex-col text-lg">
+          <Link to="/contact#enquiry" className="btn mt-6 w-full">Get a quote</Link>
+          <p className="mt-4 flex flex-col text-lg">
             <a href={PHONE.href} className="py-2.5 underline underline-offset-4">{PHONE.label}</a>
             <a href={EMAIL.href} className="py-2.5 underline underline-offset-4">{EMAIL.label}</a>
           </p>

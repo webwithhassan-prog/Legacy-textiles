@@ -113,6 +113,14 @@
   .btn:hover {
     background: var(--color-indigo-dark);
   }
+  .btn-line {
+    border: 1px solid var(--color-indigo);
+    background: #fff;
+    color: var(--color-indigo);
+  }
+  .btn-line:hover {
+    background: var(--color-mist);
+  }
   .btn-light {
     background: #fff;
     color: var(--color-ink);
@@ -165,11 +173,14 @@
   animation: film-in 0.8s ease-out;
 }
 
-/* Height of the menu bar */
+/* Height of the menu bar, and of the hero film on phones */
 :root {
   --bar: 3.5rem;
+  /* Hero film on phones: short enough for the headline to follow in the first screen,
+     but never so short that the top of the flask is cut off */
+  --film: min(max(42svh, 83vw), 78svh);
 }
-@media (width >= 48rem) {
+@media (width >= 48rem) and (height >= 30rem) {
   :root {
     --bar: 5rem;
   }
@@ -178,12 +189,12 @@
 /* Opening film: html[data-opening] is set while the film plays alone
    (lib/useOpeningFilm.js). Taking it away lets everything move into place. */
 .hero-film {
-  height: calc(52svh + var(--bar));
+  height: calc(var(--film) + var(--bar));
   transition: height 0.9s cubic-bezier(0.3, 0, 0.1, 1);
 }
 /* the part of the film below the menu, for the arrows at its left and right */
 .hero-arrows {
-  height: calc(52svh + var(--bar));
+  height: calc(var(--film) + var(--bar));
   padding-top: var(--bar);
 }
 header,
@@ -198,7 +209,7 @@ header,
 @media (width >= 40rem) {
   .hero-film,
   .hero-arrows {
-    height: 60vw;
+    height: min(60vw, 78svh); /* a phone held sideways still shows the stage names */
   }
 }
 [data-opening] .hero-film {
@@ -277,6 +288,23 @@ header,
 }
 [data-menu-away] .stage-bar {
   top: 0;
+}
+
+/* Quote bar (components/QuoteBar.jsx) */
+.quote-bar {
+  visibility: hidden;
+  translate: 0 101%;
+  transition: translate 0.3s ease-out, visibility 0.3s;
+}
+[data-menu-away] .quote-bar:not([data-away]) {
+  visibility: visible;
+  translate: none;
+}
+@media (width < 48rem) {
+  /* whatever is reached with Tab stops above the bar */
+  html {
+    scroll-padding-bottom: 5rem;
+  }
 }
 
 /* Stage panels (components/StagePanels.jsx) */

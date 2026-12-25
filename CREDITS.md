@@ -14,7 +14,7 @@ where each one came from, in case licensing needs to be shown later.
 | `public/images/chemical-drums.jpg` | https://www.pexels.com/photo/2786527/ |
 
 `public/images/logo-mark-raw.png` (and `logo-mark.png`, the same mark without
-its white background) is Legacy Textile Solutions' own brand
+its white background, and `logo-mark.webp`, the small copy the menu uses) is Legacy Textile Solutions' own brand
 mark (cropped from the company's own brochure), not a stock photo — no
 license needed.
 
@@ -24,6 +24,9 @@ These were made with Google Flow in December 2026 (films: Veo 3.1 Lite;
 pictures: Nano Banana 3 and 2.1), then cleaned up by hand. They illustrate the
 process and do not show Legacy's own lab, products or test results. Replace
 them with real photos or films when available, keeping the same file names.
+
+Most files here have a smaller copy for phones with `-phone` at the end of the name
+(about 960 pixels wide). When you replace a photo or film, replace its phone copy too.
 
 | File | Shows |
 |---|---|

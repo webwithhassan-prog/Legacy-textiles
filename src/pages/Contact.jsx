@@ -65,7 +65,7 @@ export default function Contact() {
         </p>
       </PageHero>
 
-      <section id="enquiry" className="scroll-mt-(--bar) py-12 sm:py-16 lg:py-24">
+      <section id="enquiry" data-contact className="scroll-mt-(--bar) py-12 sm:py-16 lg:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
           <div>
             {status !== "sent" && <h2 className="h-section mb-6">Send us a message</h2>}
@@ -123,9 +123,9 @@ export default function Contact() {
           <div>
             <h2 className="h-section mb-5">Reach us directly</h2>
             <dl className="mb-8 border-t border-line">
-              <Detail label="Phone"><a href={PHONE.href} className="text-link inline-block py-1">{PHONE.label}</a></Detail>
-              <Detail label="Email"><a href={EMAIL.href} className="text-link inline-block py-1">{EMAIL.label}</a></Detail>
-              <Detail label="Address"><span className="inline-block py-1">{ADDRESS}</span></Detail>
+              <Detail label="Phone"><a href={PHONE.href} className="text-link inline-block py-2">{PHONE.label}</a></Detail>
+              <Detail label="Email"><a href={EMAIL.href} className="text-link inline-block py-2">{EMAIL.label}</a></Detail>
+              <Detail label="Address"><span className="inline-block py-2">{ADDRESS}</span></Detail>
             </dl>
             <iframe
               title="Map showing Legacy Textile Solutions in Gajjumatta, Lahore"
@@ -152,8 +152,8 @@ function Field({ label, wide, children }) {
 
 function Detail({ label, children }) {
   return (
-    <div className="grid grid-cols-[5.5rem_1fr] border-b border-line py-2.5">
-      <dt className="py-1 font-semibold text-ink">{label}</dt>
+    <div className="grid grid-cols-[5.5rem_1fr] border-b border-line py-1">
+      <dt className="py-2 font-semibold text-ink">{label}</dt>
       <dd>{children}</dd>
     </div>
   );

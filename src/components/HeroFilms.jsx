@@ -181,7 +181,7 @@ export default function HeroFilms() {
             We formulate and supply the chemicals behind pretreatment, dyeing, printing and finishing, and help
             manufacturers keep colour and performance consistent.
           </p>
-          <form onSubmit={onSubmit} className="hero-rise [--wait:0.24s]">
+          <form data-contact onSubmit={onSubmit} className="hero-rise [--wait:0.24s]">
             <label htmlFor="hero-email" className="mb-2 block font-semibold text-ink">
               Need a quick quote for your next batch?
             </label>

@@ -8,11 +8,11 @@ const PAGES = [
   { to: "/contact", label: "Contact" },
 ];
 
-const link = "inline-block py-1.5 underline-offset-4 hover:underline";
+const link = "inline-flex items-center py-1.5 underline-offset-4 hover:underline max-lg:min-h-11";
 
 export default function Footer() {
   return (
-    <footer className="on-dark bg-ink pt-12 pb-8 lg:pt-14 text-white/90">
+    <footer data-contact className="on-dark bg-ink pt-12 pb-8 lg:pt-14 text-white/90">
       <div className="wrap grid grid-cols-2 gap-x-5 gap-y-9 lg:grid-cols-[1.5fr_0.7fr_0.8fr_1.3fr]">
         <div className="max-sm:col-span-2">
           <p className="mb-3 text-xl font-semibold text-white">Legacy Textile Solutions</p>

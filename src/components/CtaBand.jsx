@@ -9,7 +9,7 @@ export default function CtaBand({
   message, // already typed into the contact form for the visitor
 }) {
   return (
-    <section className="on-dark relative overflow-hidden bg-night py-20 text-white lg:py-32">
+    <section data-contact className="on-dark relative overflow-hidden bg-night py-20 text-white lg:py-32">
       <LoopFilm film="/video/indigo-cloth.mp4" still="/images/indigo-cloth.webp" className="absolute inset-0" />
       {/* keeps the words clear of the brightest folds */}
       <div className="absolute inset-0 bg-night/45" />
