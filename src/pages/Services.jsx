@@ -1,191 +1,158 @@
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
 import CtaBand from "../components/CtaBand";
-import DenimWash from "../components/DenimWash";
-import DyeUptake from "../components/DyeUptake";
-import PatternStamp from "../components/PatternStamp";
-import PipetteDrop from "../components/PipetteDrop";
+import DenimCompare from "../components/DenimCompare";
+import FilmOnce from "../components/FilmOnce";
 import QuoteProcess from "../components/QuoteProcess";
-import WettingRipple from "../components/WettingRipple";
-import WaveDivider from "../components/WaveDivider";
-import {
-  IconArrowRight,
-  IconDroplet,
-  IconFlask,
-  IconHeadset,
-  IconShield,
-  IconSparkle,
-  IconSwatches,
-} from "../components/icons";
+import LoopFilm from "../components/LoopFilm";
+import SoakPhoto from "../components/SoakPhoto";
+import StageBar from "../components/StageBar";
+import { CLOSE_UPS, STAGES } from "../data";
 
-const INK = "#17151f";
-
-const PROCESSES = [
-  {
-    icon: IconFlask,
-    title: "Pretreatment",
-    color: "#7fa9b8",
-    deep: "#35576a",
-    image: "/images/pretreatment-machine.jpg",
-    desc: "Before a fibre can take colour, it has to be ready for it. Our scouring, bleaching and desizing auxiliaries remove natural impurities and sizing agents, giving downstream dyeing and printing a clean, consistent, absorbent surface to work with.",
-    points: ["Scouring & desizing agents", "Bleaching auxiliaries", "Wetting & sequestering agents", "Amylase & catalase enzymes for desizing and peroxide removal"],
-    visual: WettingRipple,
+const DETAILS = {
+  pretreatment: {
+    desc: "Before a fibre can take colour, it has to be ready for it. Our scouring, bleaching and desizing auxiliaries remove natural impurities and sizing agents, giving dyeing and printing a clean, consistent, absorbent surface to work with.",
+    points: ["Scouring and desizing agents", "Bleaching auxiliaries", "Wetting and sequestering agents", "Amylase and catalase enzymes for desizing and peroxide removal"],
+    closeUp: <FilmOnce {...CLOSE_UPS.wetting} />,
   },
-  {
-    icon: IconDroplet,
-    title: "Dyeing",
-    color: "#0f8f86",
-    deep: "#0a5c56",
-    image: "/images/hero-dyeing.jpg",
-    desc: "Vivid, consistent, wash-fast colour is where our chemistry earns its keep. We supply the levelling agents, fixing agents and dye-bath auxiliaries that keep shade reproducible from lab dip to bulk production.",
-    points: ["Reactive & disperse dye systems", "Levelling & fixing agents", "Shade-matching support"],
-    visual: DyeUptake,
+  dyeing: {
+    desc: "We supply the levelling agents, fixing agents and dye-bath auxiliaries that keep colour vivid and wash-fast, and keep the shade reproducible from lab dip to bulk production.",
+    points: ["Reactive and disperse dye systems", "Levelling and fixing agents", "Shade-matching support"],
+    closeUp: <FilmOnce {...CLOSE_UPS.uptake} />,
   },
-  {
-    icon: IconSwatches,
-    title: "Printing",
-    color: "#c22a63",
-    deep: "#7a1a3f",
-    image: "/images/printing-fabric.jpg",
-    desc: "From block print to digital, sharp definition depends on the chemistry behind the paste. Our print auxiliaries and binders deliver crisp edges and colour that holds up to repeated washing.",
-    points: ["Pigment & reactive print pastes", "Binders & thickeners", "Colour-fastness solutions"],
-    visual: PatternStamp,
+  printing: {
+    desc: "From block print to digital, sharp definition depends on the chemistry behind the paste. Our print auxiliaries and binders give crisp edges and colour that holds up to repeated washing.",
+    points: ["Pigment and reactive print pastes", "Binders and thickeners", "Colour-fastness solutions"],
+    closeUp: (
+      <Figure
+        src="/images/block-print.webp"
+        alt="A carved wooden printing block beside rows of printed magenta flowers on white cotton"
+        caption="The thickener in the paste decides how clean the printed edge is."
+      />
+    ),
   },
-  {
-    icon: IconSparkle,
-    title: "Finishing",
-    color: "#d69a2d",
-    deep: "#8f621a",
-    image: "/images/finishing-fabric.jpg",
-    desc: "The last step is what the customer actually feels. Softeners, coatings and performance finishes give fabric its final hand-feel, drape and functional properties before it leaves the mill.",
-    points: ["Softeners & handle modifiers", "Performance & functional coatings", "Anti-crease & durability finishes", "Cellulase biopolishing & anti-back-staining for denim"],
+  finishing: {
+    desc: "The last step is what the customer actually feels. Softeners, coatings and performance finishes give fabric its hand-feel, drape and functional properties before it leaves the mill.",
+    points: ["Softeners and handle modifiers", "Performance and functional coatings", "Anti-crease and durability finishes", "Cellulase biopolishing and anti-back-staining for denim"],
+    closeUp: (
+      <Figure
+        src="/images/water-beads.webp"
+        alt="Small drops of water standing on ochre cloth"
+        caption="On a water-repellent finish, drops stand up on the cloth instead of soaking in."
+      />
+    ),
   },
-];
+};
 
 const SUPPORT = [
-  { icon: IconFlask, title: "Textile Chemicals Supply", desc: "A wide, reliable supply of high-quality chemicals for dyeing, printing and finishing — sourced and stocked for manufacturers who can't afford downtime." },
-  { icon: IconShield, title: "Quality Assurance", desc: "Rigorous quality control on production and distribution, so every drum that leaves us meets the standard your process is built around." },
-  { icon: IconHeadset, title: "Technical Support", desc: "Personalized, hands-on troubleshooting from a team that understands textile chemistry — not just a call centre reading a datasheet." },
-  { icon: PipetteDrop, title: "Custom Formulation & Private Label", desc: "Custom chemical and enzyme blends, side-by-side comparison testing, and private-label supply for distributors and OEM partners." },
+  { title: "Textile chemicals supply", desc: "A wide, reliable supply of chemicals for dyeing, printing and finishing, sourced and stocked for manufacturers who can't afford downtime." },
+  { title: "Quality assurance", desc: "Quality control on production and distribution, so every drum that leaves us meets the standard your process is built around." },
+  { title: "Technical support", desc: "Hands-on troubleshooting from a team that understands textile chemistry." },
+  { title: "Custom formulation and private label", desc: "Custom chemical and enzyme blends, side-by-side comparison testing, and private-label supply for distributors and OEM partners." },
 ];
 
 export default function Services() {
   return (
     <>
       <PageHero
-        eyebrow="Our Services"
-        title="Chemistry for every stage of the fabric"
-        subtitle="Four process categories, one accountable partner — from raw fibre to finished, sellable textile."
+        title="Chemicals for every stage of the fabric"
+        subtitle="Four process categories from one supplier, from raw fibre to finished textile."
+        media={<SoakPhoto eager src="/images/dye-powders.webp" alt="Dye powders in white bowls, each beside cloth dyed the same colour" className="absolute inset-0" />}
       />
 
-      {PROCESSES.map((p, i) => {
-        const nextColor = PROCESSES[i + 1] ? PROCESSES[i + 1].deep : INK;
-        return (
-          <section id={p.title.toLowerCase()} key={p.title} className="relative overflow-hidden scroll-mt-24" style={{ backgroundColor: p.deep }}>
-            <div
-              className="pointer-events-none absolute -top-24 h-80 w-80 rounded-full blur-[110px] opacity-40"
-              style={{ backgroundColor: p.color, [i % 2 === 1 ? "right" : "left"]: "-6rem" }}
-            />
-
-            <div className="relative max-w-6xl mx-auto px-6 lg:px-10 py-24 sm:py-28">
-              <div className={`grid lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-                <Reveal scale={0.94} className="rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/3] ring-1 ring-white/10">
-                  <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                </Reveal>
-                <Reveal delay={0.1}>
-                  <div
-                    className="h-14 w-14 rounded-xl flex items-center justify-center mb-6 bg-white/10"
-                    style={{ color: p.color }}
-                  >
-                    <p.icon className="h-7 w-7" />
-                  </div>
-                  <span className="block text-xs font-bold uppercase tracking-[0.25em] mb-3" style={{ color: p.color }}>
-                    Stage {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="font-display font-semibold text-3xl text-cream mb-4">{p.title}</h2>
-                  <p className="text-cream/70 leading-relaxed mb-6">{p.desc}</p>
-                  <ul className="space-y-2.5">
-                    {p.points.map((pt) => (
-                      <li key={pt} className="flex items-center gap-3 text-sm font-medium text-cream/80">
-                        <span className="h-1.5 w-1.5 rounded-full shrink-0" style={{ backgroundColor: p.color }} />
-                        {pt}
-                      </li>
+      <div>
+        <StageBar />
+        {/* the page starts as pale, raw cloth and each stage after it is dyed a deeper colour */}
+        {STAGES.map((s, i) => {
+          const { desc, points, closeUp } = DETAILS[s.slug];
+          const dyed = i > 0;
+          const line = dyed ? "border-white/30" : "border-line";
+          return (
+            <section
+              id={s.slug}
+              key={s.slug}
+              className={`scroll-mt-13 pb-12 sm:pb-16 lg:py-24 ${dyed ? "on-dark text-white/90" : "bg-mist"}`}
+              style={dyed ? { backgroundColor: s.deep } : undefined}
+            >
+              <div className={`wrap grid items-start gap-8 lg:gap-16 ${i % 2 ? "lg:grid-cols-[7fr_5fr]" : "lg:grid-cols-[5fr_7fr]"}`}>
+                <div className={`max-lg:order-2 lg:sticky lg:top-36 ${i % 2 ? "lg:order-2" : ""}`}>
+                  <h2 className="h-section mb-4">{s.title}</h2>
+                  <p className="mb-6 max-w-xl">{desc}</p>
+                  <ul className={`max-w-xl border-t ${line}`}>
+                    {points.map((point) => (
+                      <li key={point} className={`border-b py-3 font-medium ${line} ${dyed ? "text-white" : "text-ink"}`}>{point}</li>
                     ))}
                   </ul>
-                  {p.visual && (
-                    <Reveal delay={0.2} className="mt-8 rounded-2xl bg-black/15 p-4 ring-1 ring-white/10">
-                      <p.visual />
-                    </Reveal>
-                  )}
-                </Reveal>
-              </div>
-            </div>
-
-            <WaveDivider color={nextColor} />
-          </section>
-        );
-      })}
-
-      <DenimWash />
-
-      <section className="py-24 bg-ink relative overflow-hidden">
-        <div className="pointer-events-none absolute top-0 left-1/3 h-96 w-96 rounded-full bg-indigo-light/20 blur-[110px]" />
-        <div className="relative max-w-6xl mx-auto px-6 lg:px-10">
-          <Reveal className="max-w-2xl mb-16">
-            <p className="text-terracotta-light text-xs font-bold uppercase tracking-[0.25em] mb-4">Beyond the chemistry</p>
-            <h2 className="font-display font-semibold text-3xl sm:text-4xl text-cream">
-              What partnering with us actually looks like
-            </h2>
-          </Reveal>
-
-          <div className="grid lg:grid-cols-[1fr_0.9fr] gap-12 items-center">
-            <Reveal as="div" stagger={0.15} className="grid sm:grid-cols-1 gap-6">
-              {SUPPORT.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="flex gap-5 rounded-2xl bg-white/5 ring-1 ring-cream/10 p-6">
-                  <div className="h-12 w-12 shrink-0 rounded-xl bg-terracotta/20 text-terracotta-light flex items-center justify-center">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-cream mb-1.5">{title}</h3>
-                    <p className="text-sm text-cream/60 leading-relaxed">{desc}</p>
+                  <Link
+                    to="/contact#enquiry"
+                    state={{ message: `I'd like a quote for ${s.title.toLowerCase()} chemicals. ` }}
+                    className={`btn mt-6 ${dyed ? "btn-light" : ""}`}
+                  >
+                    Get a quote for {s.title.toLowerCase()}
+                  </Link>
+                </div>
+                {/* on phones the film runs edge to edge above the words */}
+                <div className="contents lg:grid lg:gap-8">
+                  <LoopFilm {...s.machine} className="relative aspect-video max-lg:order-1 max-lg:-mx-5 lg:rounded" />
+                  <div className="grid gap-6 max-lg:order-3 sm:grid-cols-[7fr_4fr] lg:gap-8">
+                    {closeUp}
+                    <img src={s.image} alt={s.alt} loading="lazy" decoding="async" className="hidden w-full rounded object-cover sm:block sm:h-0 sm:min-h-full" />
                   </div>
                 </div>
-              ))}
-            </Reveal>
+              </div>
+            </section>
+          );
+        })}
+      </div>
 
-            <Reveal delay={0.15} className="rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/5]">
-              <img src="/images/chemical-drums.jpg" alt="Stored chemical drums ready for distribution" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-            </Reveal>
+      <section className="py-12 sm:py-16 lg:py-24">
+        <div className="wrap grid items-center gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <div>
+            <h2 className="h-section mb-4">Denim, from raw indigo to biopolished finish</h2>
+            <p className="max-w-xl">
+              Cellulase enzymes work the fibre surface as denim washes, softening the hand-feel and lifting colour
+              for a worn-in look. Our anti-back-staining agents keep the loosened indigo from settling back onto
+              the fabric.
+            </p>
           </div>
+          <DenimCompare />
         </div>
+      </section>
 
-        <WaveDivider color="#efe9de" />
+      <section className="bg-mist py-12 sm:py-16 lg:py-24">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div>
+            <h2 className="h-section mb-8">What comes with the chemicals</h2>
+            <dl className="border-t border-line">
+              {SUPPORT.map((item) => (
+                <div key={item.title} className="grid gap-x-8 gap-y-1 border-b border-line py-5 sm:grid-cols-[13rem_1fr]">
+                  <dt className="font-semibold text-ink">{item.title}</dt>
+                  <dd>{item.desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <img src="/images/chemical-drums.jpg" alt="Stored chemical drums" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded object-cover lg:aspect-[4/5]" />
+        </div>
       </section>
 
       <QuoteProcess />
 
-      <section className="relative overflow-hidden py-20 bg-cream">
-        <Reveal className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="font-display font-semibold text-2xl sm:text-3xl text-ink mb-5">
-            Looking for a specific formulation?
-          </h2>
-          <p className="text-ink/60 mb-8">
-            Our full product catalogue is shared directly with manufacturers and representatives
-            — tell us your process and we'll send the right datasheets.
-          </p>
-          <NavLink
-            to="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-indigo text-cream font-semibold px-7 py-3.5 hover:bg-indigo-dark transition-all hover:gap-3"
-          >
-            Request the catalogue <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </NavLink>
-        </Reveal>
-
-        <WaveDivider color="#4a4272" />
-      </section>
-
-      <CtaBand />
+      <CtaBand
+        title="Looking for a specific formulation?"
+        text="We share the full product catalogue directly with manufacturers and representatives. Tell us your process and we'll send the right datasheets."
+        action="Request the catalogue"
+        message="Please send me the product catalogue. Our process is: "
+      />
     </>
+  );
+}
+
+function Figure({ src, alt, caption }) {
+  return (
+    <figure>
+      <img src={src} alt={alt} width="1344" height="756" loading="lazy" decoding="async" className="aspect-video w-full rounded object-cover" />
+      <figcaption className="mt-3">{caption}</figcaption>
+    </figure>
   );
 }
