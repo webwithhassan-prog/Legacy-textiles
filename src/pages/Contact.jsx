@@ -1,233 +1,160 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
-import {
-  IconArrowRight,
-  IconMail,
-  IconPhone,
-  IconPin,
-} from "../components/icons";
-import SentCheck from "../components/SentCheck";
+import SoakPhoto from "../components/SoakPhoto";
+import { ADDRESS, EMAIL, PHONE } from "../data";
 
-// Create a free form at https://formspree.io (takes ~2 minutes), then swap
-// this for your own form ID from the dashboard (looks like "xyzabcde").
-// Until then, submissions will fail gracefully with the error state below
-// rather than falsely claiming to have sent.
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+// Without an ID, "Send message" opens the visitor's own email app with the
+// message filled in. To receive messages straight from the page instead, make a
+// free form at https://formspree.io and put its ID here (it looks like "xyzabcde").
+const FORMSPREE_ID = "";
+
+const asText = (f) =>
+  [`Name: ${f.name}`, ...(f.company ? [`Company: ${f.company}`] : []), `Email: ${f.email}`, "", f.message].join("\r\n");
 
 export default function Contact() {
   const location = useLocation();
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-  const [form, setForm] = useState({
-    name: "",
-    company: "",
-    email: location.state?.email || "",
-    message: "",
-  });
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | opened | error
+  const [copied, setCopied] = useState(false);
+  const [form, setForm] = useState({ name: "", company: "", email: location.state?.email || "", message: location.state?.message || "" });
+
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (!FORMSPREE_ID) {
+      const subject = `Website enquiry from ${form.company || form.name}`;
+      window.location.href = `${EMAIL.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(asText(form))}`;
+      setCopied(false);
+      setStatus("opened");
+      return;
+    }
     setStatus("sending");
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData(e.target),
       });
-      if (!res.ok) throw new Error("Form submission failed");
-      setStatus("sent");
+      setStatus(res.ok ? "sent" : "error");
     } catch {
       setStatus("error");
+    }
+  };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(asText(form));
+      setCopied(true);
+    } catch {
+      setCopied(false);
     }
   };
 
   return (
     <>
       <PageHero
-        eyebrow="Contact Us"
-        title="Let's talk about your process"
-        subtitle="Share what you're working on and where colour, consistency or finish is falling short — our team will follow up with a real answer, not a form letter."
-      />
+        short
+        title="Talk to us about your process"
+        subtitle="Tell us what you're working on and where colour, consistency or finish is falling short. Our team will get back to you."
+        media={<SoakPhoto eager src="/images/shade-samples.webp" alt="A card of cotton samples dyed from pale aqua to deep teal" className="absolute inset-0" />}
+      >
+        <p className="flex flex-wrap justify-between gap-x-2 sm:justify-start sm:gap-x-8 lg:hidden">
+          <a href={PHONE.href} className="text-link py-2.5">{PHONE.label}</a>
+          <a href={EMAIL.href} className="text-link py-2.5">{EMAIL.label}</a>
+        </p>
+      </PageHero>
 
-      <section className="py-8 pb-28 bg-cream">
-        <div className="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1fr_1.1fr] gap-14">
-          <Reveal>
-            <div className="rounded-[2rem] bg-indigo text-cream p-9 sm:p-10">
-              <h2 className="font-display font-semibold text-2xl mb-8">
-                Reach us directly
-              </h2>
-
-              <ul className="space-y-6 mb-10">
-                <li className="flex items-start gap-4">
-                  <span className="h-11 w-11 shrink-0 rounded-xl bg-cream/10 flex items-center justify-center">
-                    <IconPin className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="font-semibold mb-0.5">Address</p>
-                    <p className="text-cream/65 text-sm">
-                      Nadir Chowk, Ruhi Nala Road, Gajjumatta, Lahore, Pakistan
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="h-11 w-11 shrink-0 rounded-xl bg-cream/10 flex items-center justify-center">
-                    <IconPhone className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="font-semibold mb-0.5">Phone</p>
-                    <p className="text-cream/65 text-sm">+92 323 5292333</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="h-11 w-11 shrink-0 rounded-xl bg-cream/10 flex items-center justify-center">
-                    <IconMail className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="font-semibold mb-0.5">Email</p>
-                    <p className="text-cream/65 text-sm">
-                      info@legacy-textiles.com
-                    </p>
-                  </div>
-                </li>
-              </ul>
-
-              <div className="rounded-2xl overflow-hidden aspect-[4/3] relative ring-1 ring-cream/10">
-                <iframe
-                  title="Legacy Textile Solutions location"
-                  src="https://maps.google.com/maps?q=Nadir+Chowk%2C+Ruhi+Nala+Road%2C+Gajjumatta%2C+Lahore%2C+Pakistan&output=embed"
-                  className="absolute inset-0 h-full w-full grayscale-[30%] contrast-[1.05]"
-                  style={{ border: 0 }}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+      <section id="enquiry" className="scroll-mt-(--bar) py-12 sm:py-16 lg:py-24">
+        <div className="wrap grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div>
+            {status !== "sent" && <h2 className="h-section mb-6">Send us a message</h2>}
+            {status === "sent" ? (
+              <div role="status" className="rounded bg-mist p-6 sm:p-8">
+                <h2 className="h-section mb-3">Message sent</h2>
+                <p>Thank you, {form.name}. Our team will reply to {form.email}.</p>
               </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="rounded-[2rem] bg-white ring-1 ring-ink/5 p-9 sm:p-10 shadow-sm">
-              {status === "sent" ? (
-                <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center py-10">
-                  <div className="h-16 w-16 rounded-full bg-teal/15 text-teal flex items-center justify-center mb-6">
-                    <SentCheck className="h-9 w-9" />
-                  </div>
-                  <h3 className="font-display font-semibold text-2xl text-ink mb-3">
-                    Message received
-                  </h3>
-                  <p className="text-ink/60 max-w-sm">
-                    Thanks, {form.name.split(" ")[0] || "there"} — our team will
-                    get back to you shortly about{" "}
-                    {form.company ? form.company : "your enquiry"}.
-                  </p>
+            ) : (
+              <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+                <Field label="Full name">
+                  <input required name="name" autoComplete="name" value={form.name} onChange={change} className="field" />
+                </Field>
+                <Field label="Company (optional)">
+                  <input name="company" autoComplete="organization" value={form.company} onChange={change} className="field" />
+                </Field>
+                <Field label="Email" wide>
+                  <input required type="email" name="email" autoComplete="email" value={form.email} onChange={change} className="field" placeholder="you@company.com" />
+                </Field>
+                <Field label="How can we help?" wide>
+                  <textarea required rows={6} name="message" value={form.message} onChange={change} className="field" placeholder="Your fabric, your process and what you need" />
+                </Field>
+                <div className="sm:col-span-2">
+                  <button type="submit" disabled={status === "sending"} className="btn w-full disabled:opacity-60 sm:w-auto">
+                    {status === "sending" ? "Sending" : "Send message"}
+                  </button>
+                  {!FORMSPREE_ID && <p className="mt-3">This opens your email app with the message ready to send.</p>}
                 </div>
-              ) : (
-                <form onSubmit={onSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <Field label="Full name" required>
-                      <input
-                        required
-                        name="name"
-                        value={form.name}
-                        onChange={(e) =>
-                          setForm({ ...form, name: e.target.value })
-                        }
-                        className="input"
-                        placeholder="Name"
-                      />
-                    </Field>
-                    <Field label="Company">
-                      <input
-                        name="company"
-                        value={form.company}
-                        onChange={(e) =>
-                          setForm({ ...form, company: e.target.value })
-                        }
-                        className="input"
-                        placeholder="Your mill / brand"
-                      />
-                    </Field>
-                  </div>
-                  <Field label="Email" required>
-                    <input
-                      required
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={(e) =>
-                        setForm({ ...form, email: e.target.value })
-                      }
-                      className="input"
-                      placeholder="you@company.com"
-                    />
-                  </Field>
-                  <Field label="How can we help?" required>
-                    <textarea
-                      required
-                      rows={5}
-                      name="message"
-                      value={form.message}
-                      onChange={(e) =>
-                        setForm({ ...form, message: e.target.value })
-                      }
-                      className="input resize-none"
-                      placeholder="Tell us about your fabric, process and what you need..."
-                    />
-                  </Field>
-
+                <div role="status" className="sm:col-span-2">
+                  {status === "opened" && (
+                    <div className="rounded bg-mist p-5">
+                      <p className="mb-1 font-semibold text-ink">Your message is ready in your email app. Press send there.</p>
+                      <p>
+                        If nothing opened, copy the message and email it to{" "}
+                        <a href={EMAIL.href} className="text-link">{EMAIL.label}</a>, or call{" "}
+                        <a href={PHONE.href} className="text-link whitespace-nowrap">{PHONE.label}</a>.
+                      </p>
+                      <button type="button" onClick={copy} className="text-link mt-2 py-2">
+                        {copied ? "Message copied" : "Copy message"}
+                      </button>
+                    </div>
+                  )}
                   {status === "error" && (
-                    <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
-                      Couldn't send that — the form isn't connected to an inbox yet.
-                      Please reach us directly at{" "}
-                      <a href="mailto:info@legacy-textiles.com" className="underline">
-                        info@legacy-textiles.com
-                      </a>{" "}
-                      or +92 323 5292333 in the meantime.
+                    <p className="rounded border border-red-700 p-5 text-red-800">
+                      The message didn't go through. Try again, email{" "}
+                      <a href={EMAIL.href} className="underline">{EMAIL.label}</a> or call{" "}
+                      <a href={PHONE.href} className="whitespace-nowrap underline">{PHONE.label}</a>.
                     </p>
                   )}
+                </div>
+              </form>
+            )}
+          </div>
 
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-terracotta text-cream font-semibold px-8 py-3.5 hover:bg-terracotta-light transition-all hover:gap-3 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:gap-2"
-                  >
-                    {status === "sending" ? "Sending..." : "Send message"}
-                    <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                </form>
-              )}
-            </div>
-          </Reveal>
+          <div>
+            <h2 className="h-section mb-5">Reach us directly</h2>
+            <dl className="mb-8 border-t border-line">
+              <Detail label="Phone"><a href={PHONE.href} className="text-link inline-block py-1">{PHONE.label}</a></Detail>
+              <Detail label="Email"><a href={EMAIL.href} className="text-link inline-block py-1">{EMAIL.label}</a></Detail>
+              <Detail label="Address"><span className="inline-block py-1">{ADDRESS}</span></Detail>
+            </dl>
+            <iframe
+              title="Map showing Legacy Textile Solutions in Gajjumatta, Lahore"
+              src="https://maps.google.com/maps?q=Nadir+Chowk%2C+Ruhi+Nala+Road%2C+Gajjumatta%2C+Lahore%2C+Pakistan&output=embed"
+              className="block aspect-[4/3] w-full rounded border-0 bg-mist"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
       </section>
-
-      <style>{`
-        .input {
-          width: 100%;
-          border: 1.5px solid rgba(23,21,31,0.1);
-          border-radius: 0.9rem;
-          padding: 0.75rem 1rem;
-          font-size: 0.925rem;
-          background: var(--color-cream);
-          transition: border-color .2s;
-        }
-        .input:focus-visible {
-          outline: none;
-          border-color: var(--color-indigo);
-          box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-indigo) 35%, transparent);
-        }
-      `}</style>
     </>
   );
 }
 
-function Field({ label, required, children }) {
+function Field({ label, wide, children }) {
   return (
-    <label className="block">
-      <span className="block text-xs font-semibold uppercase tracking-wide text-ink/50 mb-2">
-        {label} {required && <span className="text-terracotta">*</span>}
-      </span>
+    <label className={`block ${wide ? "sm:col-span-2" : ""}`}>
+      <span className="mb-2 block font-semibold text-ink">{label}</span>
       {children}
     </label>
+  );
+}
+
+function Detail({ label, children }) {
+  return (
+    <div className="grid grid-cols-[5.5rem_1fr] border-b border-line py-2.5">
+      <dt className="py-1 font-semibold text-ink">{label}</dt>
+      <dd>{children}</dd>
+    </div>
   );
 }

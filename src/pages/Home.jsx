@@ -1,18 +1,18 @@
-import Hero from "../components/Hero";
-import Marquee from "../components/Marquee";
-import ProcessJourney from "../components/ProcessJourney";
-import ServicesPreview from "../components/ServicesPreview";
+import HeroFilms from "../components/HeroFilms";
+import StagePanels from "../components/StagePanels";
+import ClothCloseUps from "../components/ClothCloseUps";
+import ProblemFinder from "../components/ProblemFinder";
 import WhyUs from "../components/WhyUs";
 import CtaBand from "../components/CtaBand";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Marquee />
-      <ProcessJourney />
-      <ServicesPreview />
+      <HeroFilms />
+      <StagePanels />
+      <ProblemFinder />
       <WhyUs />
+      <ClothCloseUps />
       <CtaBand />
     </>
   );
