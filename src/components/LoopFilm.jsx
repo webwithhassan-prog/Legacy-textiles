@@ -4,9 +4,11 @@
 // needed. With reduced motion or data saver on, it stays a photo.
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../lib/motion";
+import { useHoldPictures } from "../lib/useOpeningFilm";
 
 export default function LoopFilm({ film, still, alt = "", play = true, className = "" }) {
   const reduced = useReducedMotion();
+  const hold = useHoldPictures();
   const [saveData] = useState(() => Boolean(navigator.connection?.saveData));
   const [inView, setInView] = useState(false);
   const box = useRef(null);
@@ -27,7 +29,7 @@ export default function LoopFilm({ film, still, alt = "", play = true, className
 
   return (
     <div ref={box} className={`overflow-hidden ${className}`}>
-      <img src={still} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={hold ? undefined : still} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       {!reduced && !saveData && (
         <video
           ref={video}

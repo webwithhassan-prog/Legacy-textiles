@@ -3,11 +3,12 @@
 // Each plays forwards once, then the next fades in over it. Visitors can tap a
 // stage name, or use the arrows, to move between them. With reduced motion nothing plays; each stage is a photo.
 // On every load the film opens the site alone: see lib/useOpeningFilm.js.
+// The next film downloads only once the first can play to its end, so it never slows the opening.
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { STAGES } from "../data";
 import { useIsPhone, useReducedMotion } from "../lib/motion";
-import { useOpeningFilm } from "../lib/useOpeningFilm";
+import { useHoldPictures, useOpeningFilm } from "../lib/useOpeningFilm";
 import { IconChevron } from "./icons";
 
 // Bare chevrons at each edge of the film: on the wall, or on phones on the stone bench,
@@ -21,11 +22,13 @@ export default function HeroFilms() {
   const reduced = useReducedMotion();
   const isPhone = useIsPhone();
   const navigate = useNavigate();
-  const { filmStarted, end: endOpening } = useOpeningFilm();
+  const { filmStarted, filmLoaded, end: endOpening } = useOpeningFilm();
+  const hold = useHoldPictures();
   const [active, setActive] = useState(0);
   const [previous, setPrevious] = useState(null);
   const [wantsPlay, setWantsPlay] = useState(() => !navigator.connection?.saveData);
   const [inView, setInView] = useState(true);
+  const [firstLoaded, setFirstLoaded] = useState(false);
   const [email, setEmail] = useState("");
   const filmBox = useRef(null);
   const videos = useRef([]);
@@ -84,13 +87,14 @@ export default function HeroFilms() {
       <div ref={filmBox} className="hero-film relative overflow-hidden bg-mist beside:absolute beside:inset-0">
         {STAGES.map((s, i) => {
           const name = `stage-${s.slug}`;
+          const wait = hold && i !== active;
           const layer = i === active ? "z-[2] film-in" : i === previous ? "z-[1]" : "invisible";
           return (
             <div key={s.slug} className={`absolute inset-0 ${layer}`} aria-hidden={i !== active}>
               <picture>
-                <source media="(max-width: 639px)" srcSet={`/images/${name}-phone.webp`} />
+                <source media="(max-width: 639px)" srcSet={wait ? undefined : `/images/${name}-phone.webp`} />
                 <img
-                  src={`/images/${name}.webp`}
+                  src={wait ? undefined : `/images/${name}.webp`}
                   alt={`A glass flask on a stone bench with cloth hanging behind it, showing ${s.title.toLowerCase()}`}
                   loading={i === 0 ? "eager" : "lazy"}
                   className={FIT}
@@ -105,7 +109,11 @@ export default function HeroFilms() {
                   src={`/video/${name}${isPhone ? "-phone" : ""}.mp4`}
                   muted
                   playsInline
-                  preload={i === active || i === (active + 1) % STAGES.length ? "auto" : "none"}
+                  preload={i === active || (firstLoaded && i === (active + 1) % STAGES.length) ? "auto" : "none"}
+                  onCanPlayThrough={() => {
+                    setFirstLoaded(true);
+                    filmLoaded();
+                  }}
                   onPlaying={filmStarted}
                   onEnded={() => i === active && show((i + 1) % STAGES.length)}
                   aria-hidden="true"

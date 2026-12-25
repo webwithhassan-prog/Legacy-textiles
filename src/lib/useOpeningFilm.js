@@ -5,7 +5,9 @@
 // Coming back to Home from another page does not replay it. Scrolling, tapping or
 // pressing a key ends it at once. It is skipped with reduced motion, with data saver
 // on, and when the browser won't play films by itself.
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+// Pictures out of sight wait until the film can play, or the opening ends, so on a slow
+// connection the film arrives first (useHoldPictures).
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { prefersReducedMotion } from "./motion";
 
 const FILM_ALONE = 3500;
@@ -13,11 +15,22 @@ const LONGEST_LOAD = 3000; // slow connection: if the film hasn't started by the
 
 // Forgotten on reload, so the film plays again; kept while moving between pages.
 let shown = window.location.pathname !== "/";
+const playsOpening = () => !shown && !prefersReducedMotion() && !navigator.connection?.saveData;
+
+let holding = playsOpening();
+const waiting = new Set();
+const release = () => {
+  holding = false;
+  waiting.forEach((notify) => notify());
+};
+const subscribe = (notify) => {
+  waiting.add(notify);
+  return () => waiting.delete(notify);
+};
+export const useHoldPictures = () => useSyncExternalStore(subscribe, () => holding);
 
 export function useOpeningFilm() {
-  const [opening, setOpening] = useState(
-    () => !shown && !prefersReducedMotion() && !navigator.connection?.saveData
-  );
+  const [opening, setOpening] = useState(playsOpening);
   const timer = useRef(null);
   const longest = useRef(null);
 
@@ -37,6 +50,7 @@ export function useOpeningFilm() {
     window.scrollTo(0, 0); // a reload halfway down the page starts at the film too
     return () => {
       delete root.dataset.opening;
+      release(); // also when someone leaves Home during the opening
     };
   }, [opening]);
 
@@ -63,5 +77,5 @@ export function useOpeningFilm() {
     };
   }, [opening]);
 
-  return { filmStarted, end };
+  return { filmStarted, filmLoaded: release, end };
 }

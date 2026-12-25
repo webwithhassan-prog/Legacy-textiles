@@ -1,12 +1,15 @@
 // CLOSE-UP FILM
 // A short close-up that plays forwards once when it comes into view, then rests on
-// its last frame. "Play again" replays it. With reduced motion the finished
+// its last frame. "Play again" replays it. It starts downloading a screen before it
+// is reached, so it never holds up the films above it. With reduced motion the finished
 // result is shown as a photo.
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../lib/motion";
+import { useHoldPictures } from "../lib/useOpeningFilm";
 
 export default function FilmOnce({ film, start, end, alt, caption }) {
   const reduced = useReducedMotion();
+  const hold = useHoldPictures();
   const ref = useRef(null);
   const [done, setDone] = useState(false);
 
@@ -22,8 +25,20 @@ export default function FilmOnce({ film, start, end, alt, caption }) {
       },
       { threshold: 0.6 }
     );
+    const approach = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        approach.disconnect();
+        video.preload = "auto";
+      },
+      { rootMargin: "100% 0px" }
+    );
     observer.observe(video);
-    return () => observer.disconnect();
+    approach.observe(video);
+    return () => {
+      observer.disconnect();
+      approach.disconnect();
+    };
   }, [reduced]);
 
   const replay = () => {
@@ -40,12 +55,12 @@ export default function FilmOnce({ film, start, end, alt, caption }) {
         <video
           ref={ref}
           src={film}
-          poster={start}
+          poster={hold ? undefined : start}
           width="1280"
           height="720"
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           aria-label={alt}
           onEnded={() => setDone(true)}
           className="w-full h-auto rounded bg-mist"

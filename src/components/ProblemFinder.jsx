@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { STAGES } from "../data";
+import { useHoldPictures } from "../lib/useOpeningFilm";
 import { IconChevron } from "./icons";
 
 const PROBLEMS = [
@@ -78,6 +79,7 @@ const PROBLEMS = [
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 
 export default function ProblemFinder() {
+  const hold = useHoldPictures();
   const [active, setActive] = useState(0);
   // Photos opened so far, newest last. Only these are loaded, and the newest lies on top.
   const [photos, setPhotos] = useState([0]);
@@ -97,7 +99,7 @@ export default function ProblemFinder() {
             {photos.map((n, i) => (
               <img
                 key={n}
-                src={`/images/${PROBLEMS[n].photo}`}
+                src={hold ? undefined : `/images/${PROBLEMS[n].photo}`}
                 alt={i === photos.length - 1 ? PROBLEMS[n].alt : ""}
                 loading="lazy"
                 className="fade-in absolute inset-0 h-full w-full object-cover"
