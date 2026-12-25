@@ -4,11 +4,14 @@
 // is reached, so it never holds up the films above it. With reduced motion the finished
 // result is shown as a photo.
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "../lib/motion";
+import { forPhone } from "../lib/forPhone";
+import { useIsPhone, useReducedMotion } from "../lib/motion";
 import { useHoldPictures } from "../lib/useOpeningFilm";
+import Photo from "./Photo";
 
 export default function FilmOnce({ film, start, end, alt, caption }) {
   const reduced = useReducedMotion();
+  const isPhone = useIsPhone();
   const hold = useHoldPictures();
   const ref = useRef(null);
   const [done, setDone] = useState(false);
@@ -39,7 +42,7 @@ export default function FilmOnce({ film, start, end, alt, caption }) {
       observer.disconnect();
       approach.disconnect();
     };
-  }, [reduced]);
+  }, [reduced, isPhone]);
 
   const replay = () => {
     setDone(false);
@@ -50,12 +53,13 @@ export default function FilmOnce({ film, start, end, alt, caption }) {
   return (
     <figure>
       {reduced ? (
-        <img src={end} alt={alt} width="1280" height="720" loading="lazy" className="w-full h-auto rounded" />
+        <Photo src={end} alt={alt} width="1280" height="720" loading="lazy" className="w-full h-auto rounded" />
       ) : (
         <video
+          key={isPhone ? "phone" : "wide"}
           ref={ref}
-          src={film}
-          poster={hold ? undefined : start}
+          src={isPhone ? forPhone(film) : film}
+          poster={hold ? undefined : isPhone ? forPhone(start) : start}
           width="1280"
           height="720"
           muted
@@ -69,7 +73,7 @@ export default function FilmOnce({ film, start, end, alt, caption }) {
       <figcaption className="mt-2 flex items-baseline justify-between gap-x-6">
         <span className="max-w-[34rem]">{caption}</span>
         {!reduced && (
-          <button type="button" onClick={replay} className={`text-link shrink-0 py-1.5 ${done ? "" : "invisible"}`}>
+          <button type="button" onClick={replay} className={`text-link shrink-0 py-2.5 ${done ? "" : "invisible"}`}>
             Play again
           </button>
         )}

@@ -5,6 +5,7 @@ import DenimCompare from "../components/DenimCompare";
 import FilmOnce from "../components/FilmOnce";
 import QuoteProcess from "../components/QuoteProcess";
 import LoopFilm from "../components/LoopFilm";
+import Photo from "../components/Photo";
 import SoakPhoto from "../components/SoakPhoto";
 import StageBar from "../components/StageBar";
 import { CLOSE_UPS, STAGES } from "../data";
@@ -132,7 +133,7 @@ export default function Services() {
               ))}
             </dl>
           </div>
-          <img src="/images/chemical-drums.jpg" alt="Stored chemical drums" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded object-cover lg:aspect-[4/5]" />
+          <Photo src="/images/chemical-drums.jpg" alt="Stored chemical drums" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded object-cover lg:aspect-[4/5]" />
         </div>
       </section>
 
@@ -151,7 +152,7 @@ export default function Services() {
 function Figure({ src, alt, caption }) {
   return (
     <figure>
-      <img src={src} alt={alt} width="1344" height="756" loading="lazy" decoding="async" className="aspect-video w-full rounded object-cover" />
+      <Photo src={src} alt={alt} width="1344" height="756" loading="lazy" decoding="async" className="aspect-video w-full rounded object-cover" />
       <figcaption className="mt-3">{caption}</figcaption>
     </figure>
   );

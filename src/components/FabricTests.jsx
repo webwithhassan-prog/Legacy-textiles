@@ -1,6 +1,7 @@
 // FABRIC TESTS
 // Four common tests. Choosing one fades its photo in beside the explanation.
 import { useState } from "react";
+import Photo from "./Photo";
 
 const TESTS = [
   {
@@ -40,7 +41,7 @@ export default function FabricTests() {
         <div className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:gap-14">
           <div className="relative aspect-video self-start overflow-hidden rounded bg-mist">
             {TESTS.map((t, i) => (
-              <img
+              <Photo
                 key={t.id}
                 src={`/images/test-${t.id}.webp`}
                 alt={i === active ? t.alt : ""}

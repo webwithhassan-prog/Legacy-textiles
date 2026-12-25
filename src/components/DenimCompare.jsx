@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "../lib/gsap";
 import { prefersReducedMotion } from "../lib/motion";
 import { IconChevron } from "./icons";
+import Photo from "./Photo";
 
 export default function DenimCompare() {
   const [washed, setWashed] = useState(() => (prefersReducedMotion() ? 50 : 4));
@@ -38,8 +39,8 @@ export default function DenimCompare() {
   return (
     <figure>
       <div ref={box} className="relative overflow-hidden rounded has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-indigo">
-        <img src="/images/denim-raw.webp" alt="Raw indigo denim with a tan stitched seam" width="1376" height="768" loading="lazy" className="block w-full h-auto" />
-        <img
+        <Photo src="/images/denim-raw.webp" alt="Raw indigo denim with a tan stitched seam" width="1376" height="768" loading="lazy" className="block w-full h-auto" />
+        <Photo
           src="/images/denim-washed.webp"
           alt="The same denim after washing, lighter and softer"
           width="1376"
